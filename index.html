@@ -223,22 +223,31 @@ de:{na:"Über mich",ph:"Foto folgt bald",rt:"Ergebnisse als Copywriter",mk:"Mär
 };
 /* Work. b: "b" black, "w" white. v: [label, file or [part files]]. Files live in videos/, posters in videos/p/ */
 const P=(k,n)=>Array.from({length:n},(_,i)=>`${k}-${i+1}.mp4`);
+const context={
+ en:["Excerpt","Editing sample with AI avatars. Appearances and logos do not indicate endorsement. This ad is not medical advice."],
+ pt:["Prévia","Exemplo de edição com avatares de IA. A presença de pessoas e marcas não indica endosso. Este anúncio não é orientação médica."],
+ de:["Ausschnitt","Schnittbeispiel mit KI-Avataren. Gezeigte Personen und Logos bedeuten keine Empfehlung. Diese Werbung ist keine medizinische Beratung."]
+};
 const V=[
  {c:"ad",n:"leg",b:"b",v:[["B11H3","lin-b11h3.mp4"],["B12H3","lin-b12h3.mp4"],["B13H1","lin-b13h1.mp4"],["B13H3","lin-b13h3.mp4"],["B14H2","lin-b14h2.mp4"],["B15H2","lin-b15h2.mp4"],["B15H3","lin-b15h3.mp4"],["B18H1","lin-b18h1.mp4"]]},
- {c:"ad",n:"mem",b:"b",v:[["B1H2","cog-b1h2.mp4"],["B3H1","cog-b3h1.mp4"],["B3H2","cog-b3h2.mp4"],["B4H3","cog-b4h3.mp4"],["B5H2","cog-b5h2.mp4"]]},
+ {c:"ad",n:"mem",ai:1,b:"b",v:[["B1H2","cog-b1h2.mp4"],["B1H3","cog-b1h3.mp4"],["B2H1","cog-b2h1.mp4"],["B2H2","cog-b2h2.mp4"],["B3H1","cog-b3h1.mp4"],["B3H2","cog-b3h2.mp4"],["B4H3","cog-b4h3.mp4"],["B5H2","cog-b5h2.mp4"]]},
  {c:"ad",n:"pro",b:"w",v:[["B2H3","lun-b2h3.mp4"],["B4H2","lun-b4h2.mp4"],["B5H1","lun-b5h1.mp4"],["B5H2","lun-b5h2.mp4"]]},
- {c:"ad",n:"mem",b:"b",v:[["B1H1","neu-b1h1.mp4"],["B2H1","neu-b2h1.mp4"],["B3H1","neu-b3h1.mp4"],["B4H2","neu-b4h2.mp4"],["B4H3","neu-b4h3.mp4"],["B5H1","neu-b5h1.mp4"]]},
+ {c:"ad",n:"mem",ai:1,b:"b",v:[["B1H1","neu-b1h1.mp4"],["B1H3","neu-b1h3.mp4"],["B2H1","neu-b2h1.mp4"],["B3H1","neu-b3h1.mp4"],["B4H2","neu-b4h2.mp4"],["B4H3","neu-b4h3.mp4"],["B5H1","neu-b5h1.mp4"],["B5H2","neu-b5h2.mp4"],["B5H3","neu-b5h3.mp4"]]},
  {c:"ad",n:"pro",b:"b",es:1,v:[["B9H1","lun-b9h1.mp4"],["B10H1","lun-b10h1.mp4"]]},
  {c:"ad",n:"bp",b:"b",v:[["B2 H1","vf-b2v1h1.mp4"]]},
  {c:"ad",n:"pro",q:1,b:"w",v:[["B3H2","quiz-b3h2.mp4"]]},
+ {c:"ad",n:"bp",ai:1,b:"b",v:[["B2H1","car-b2h1.mp4"],["B2H3","car-b2h3.mp4"]]},
  {c:"lead",n:"wl",x:"Lead 3",b:"b",v:[["Lead 3",P("lt-lead3",3)]]},
  {c:"lead",n:"bp",x:"Lead 2",b:"b",v:[["Lead 2",P("vf-lead2",2)]]},
  {c:"lead",n:"bp",x:"Lead 3",b:"b",v:[["Lead 3",P("vf-lead3",3)]]},
  {c:"ml",n:"bp",x:"ML1",b:"b",v:[["ML1","vf-ml1.mp4"]]},
  {c:"ml",n:"bp",x:"ML2",b:"b",v:[["ML2","vf-ml2.mp4"]]},
  {c:"ml",n:"bp",x:"ML3",b:"b",v:[["ML3",P("vf-ml3",2)]]},
+ {c:"ml",n:"bp",ai:1,x:"ML03",b:"b",v:[["ML03","car-ml03.mp4"]]},
+ {c:"ml",n:"bp",ai:1,x:"ML04",b:"b",v:[["ML04","car-ml04.mp4"]]},
  {c:"up",n:"bp",x:"Upsell 1",b:"b",v:[["UP1",P("vf-up1",3)]]},
  {c:"up",n:"skin",x:"Upsell 2",b:"b",v:[["UP2",P("ren-up2",3)]]},
+ {c:"up",n:"ed",x:"Upsell 1",excerpt:1,b:"b",v:[["UP1","ed-up1.mp4"]]},
  {c:"vsl",soon:1}
 ];
 const U={};
@@ -256,7 +265,7 @@ const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ORDER=["ad","lead","ml","up","vsl"];
 const B=ORDER.map(c=>({c,list:V.filter(v=>v.c===c),cur:0,prevD:[],vis:false}));
 const name=j=>T[lang].ni[j.n];
-const sub=j=>{const t=T[lang];return j.x||(j.q?t.ni.quiz:"")+(j.v.length>1?`${j.v.length} ${t.hk}`:"")+(j.es?` · ${t.lang}`:"")};
+const sub=j=>{const t=T[lang];if(j.excerpt)return j.x+" · "+context[lang][0];return j.x||(j.q?t.ni.quiz:"")+(j.v.length>1?`${j.v.length} ${t.hk}`:"")+(j.es?` · ${t.lang}`:"")};
 const lockList=j=>j.lock.map(([n,x])=>T[lang].ni[n]+" · "+x);
 function blocks(){
  const t=T[lang];
@@ -325,7 +334,9 @@ function files(i){const f=job.v[i][1];return Array.isArray(f)?f:[f]}
 function openJob(j){const t=T[lang];job=j;
  document.querySelectorAll(".card video").forEach(v=>v.pause());
  if(j.lock){pv.style.display="none";$("#pt").textContent=t.lk;$("#pd").textContent=t.lkd;$("#pc").innerHTML=lockList(j).map(x=>`<button disabled>${esc(x)}</button>`).join("");$("#pa").innerHTML=`<a class="ask" href="https://wa.me/5512997879386">${esc(t.ask)}</a>`}
- else{pv.style.display="";$("#pt").textContent=name(j);$("#pd").textContent=[sub(j),j.b==="w"?t.wt:t.bk].filter(Boolean).join(" · ");$("#pa").innerHTML="";pick(0,0)}
+ else{pv.style.display="";$("#pt").textContent=name(j);$("#pd").textContent=[sub(j),j.b==="w"?t.wt:t.bk].filter(Boolean).join(" · ");$("#pa").replaceChildren();
+ if(j.ai){const note=document.createElement("p");note.textContent=context[lang][1];$("#pa").append(note)}
+ pick(0,0)}
  $("#ov").classList.add("show");$("#x").focus()}
 function pick(i,p){vi=i;pi=p;const t=T[lang],fs=files(i);pv.src=src(fs[p]);pv.play().catch(()=>{});
  const hooks=job.v.length>1?job.v.map((h,n)=>`<button data-i="${n}" data-p="0" aria-pressed="${n===i}">${esc(h[0])}</button>`).join(""):"";
