@@ -107,7 +107,7 @@ header{position:sticky;top:14px;z-index:30;padding-top:14px}
 .about{padding:clamp(90px,12vw,150px) 0 0}
 .ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .photo{aspect-ratio:4/5;border-radius:28px;overflow:hidden;position:relative;display:grid;place-items:center;background:linear-gradient(165deg,#1d1d21,#0b0b0d 60%,#141417)}
-.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
 .photo .mg{font-family:"Zen Dots",Inter,sans-serif;font-size:clamp(56px,8vw,104px)}
 .photo small{position:absolute;bottom:18px;color:var(--mut);font-size:13px}
 .ab h2{font-size:clamp(28px,3.8vw,48px)}
@@ -257,7 +257,7 @@ const poster=j=>"videos/p/"+first(j).replace(/(-\d)?\.mp4$/,".jpg");
 const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const G={edit:["Premiere Pro","After Effects","CapCut"],ai:["Higgsfield","Kling","Seedance","GPT Image","Nano Banana"],voice:["ElevenLabs","HeyGen"],auto:["Claude Code","AI agents","Frame.io"]};
 /* Your photo: put the file next to index.html and write its name here, e.g. "photo.jpg" */
-const PHOTO=null;
+const PHOTO="gabriel.webp";
 let lang="en",last=null;
 try{const s=localStorage.getItem("pf-lang");if(T[s])lang=s}catch(e){}
 const $=q=>document.querySelector(q);
